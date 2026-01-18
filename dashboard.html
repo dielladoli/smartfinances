@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyFinances</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<header>
+  <h1 id="welcomeMessage">Welcome!</h1>
+  <div class="header-buttons">
+    <button id="loginReturnBtn" onclick="logout()">Login/Sign-Up</button>
+    <button id="logoutBtn" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<section class="dashboard">
+  <aside>
+    <h2>Menu</h2>
+    <ul>
+      <li onclick="goHome()">🏠 Home</li>
+      <li onclick="loadSection('profile')">👤 Profile</li>
+      <li onclick="loadSection('history')">📜 History</li>
+      <li onclick="loadSection('budget')">💸 Budget Manager</li>
+      <li onclick="loadSection('reports')">📊 Reports</li>
+      <li onclick="loadSection('settings')">⚙️ Settings</li>
+    </ul>
+  </aside>
+
+  <main id="mainContent">
+    <div id="transactionForm" style="display:none;">
+      <h3>Add Transaction</h3>
+      <form id="transactionFormElement">
+        <label>Category:
+          <select id="mainCategory" required></select>
+        </label><br>
+        <label>Subcategory:
+          <select id="subCategory" required></select>
+        </label><br>
+        <label>Amount (€):
+          <input type="number" id="amountInput" required>
+        </label><br>
+        <button type="submit">Add Transaction</button>
+        <p id="transactionMessage"></p>
+      </form>
+    </div>
+
+    <div id="calculators">
+      <h3>Interest Calculator</h3>
+      <form id="interestForm">
+        <label>Principal (€): <input type="number" id="principal" required></label><br>
+        <label>Rate (%): <input type="number" id="rate" required></label><br>
+        <label>Time (years): <input type="number" id="time" required></label><br>
+        <button type="submit">Calculate Interest</button>
+        <p id="interestResult"></p>
+      </form>
+
+      <h3>Investment Calculator</h3>
+      <form id="investmentForm">
+        <label>Initial Investment (€): <input type="number" id="initial" required></label><br>
+        <label>Monthly Contribution (€): <input type="number" id="monthly" required></label><br>
+        <label>Rate of Return (%): <input type="number" id="investRate" required></label><br>
+        <label>Years: <input type="number" id="investYears" required></label><br>
+        <button type="submit">Calculate Growth</button>
+        <p id="investmentResult"></p>
+      </form>
+    </div>
+  </main>
+</section>
+
+<script src="dashboard.js"></script>
+</body>
+<footer>
+  <p align="center">My Finances - Created by Dalina Canhasi, Lea Deshishku, Diella Doli</p>
+</footer>
+</html>

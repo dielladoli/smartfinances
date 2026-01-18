@@ -1,0 +1,42 @@
+<div id="settingsSection">
+    <h2>Settings</h2>
+  
+    <label for="fontSizeSelect"><strong>Font Size:</strong></label>
+    <select id="fontSizeSelect">
+      <option value="default">Default</option>
+      <option value="large">Large</option>
+      <option value="xlarge">Extra Large</option>
+    </select>
+  </div>
+  
+  <script>
+    const select = document.getElementById("fontSizeSelect");
+  
+    select.addEventListener("change", () => {
+      const size = select.value;
+  
+      switch (size) {
+        case "large":
+          document.body.style.fontSize = "18px";
+          break;
+        case "xlarge":
+          document.body.style.fontSize = "20px";
+          break;
+        default:
+          document.body.style.fontSize = "16px";
+      }
+  
+      // Optionally save to localStorage
+      localStorage.setItem("fontSize", size);
+    });
+  
+    // Apply saved font size
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem("fontSize");
+      if (saved) {
+        select.value = saved;
+        select.dispatchEvent(new Event("change"));
+      }
+    });
+  </script>
+  
